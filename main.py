@@ -1,13 +1,13 @@
-produtos = ["Mouse", "Teclado", "Monitor", "Headset", "WebCam"]
+idade = int(input("Qual a sua idade: "))
+altura = float(input("Qual a sua altura: "))
 
-print("Lista atual:", produtos)
-
-produto_remover = input("Digite o nome do produto que deseja remover: ")
-if produto_remover in produtos:
-    produtos.remove(produto_remover)
-    print(f"O produto '{produto_remover}' foi removido com sucesso!")
+if idade < 4:
+    print("Entrada gratuita! Precisa de acompanhante!")
+elif idade <= 12 and altura >= 1.20:
+    print("Meia-entrada infantil. Pode ir em todos os brinquedos!")
+elif idade <= 12 and altura < 1.20:
+    print("Meia-entrada infantil. Apenas brinquedos para crianças!")
+elif idade >= 13 and idade <= 64:
+    print("Entrada inteira!")
 else:
-    print(f"O produto '{produto_remover}' não foi encontrado na lista.")
-
-    print("\n--- Lista Atualizada ---")
-    print(produtos)
+    print("Entrada gratuita para idosos (65+)!")
