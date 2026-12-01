@@ -1,10 +1,6 @@
-notas = {
-    "Ana": 8.5,
-    "Bruno": 6.0,
-    "Carla": 9.2,
-}
+def saudacao():
+    print("Olá")
+    print("Tudo bem?")
 
-print(f"Nota da ana: {notas['Ana']}")
-
-for nome, nota in notas.items():
-    print(f"{nome} tirou {nota}")
+saudacao()
+saudacao()
