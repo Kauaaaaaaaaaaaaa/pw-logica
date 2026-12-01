@@ -1,38 +1,27 @@
-def somar(a, b):
-    return a + b
+def adicionar_produto(estoque, nome, preco, quantidade):
+    estoque[nome] = {"preco": preco, "quantidade": quantidade}
 
-def subtrair(a, b):
-    return a - b
+def vender(estoque, nome, qtd):
+    if nome not in estoque:
+        print(f"{nome} Não existe no estoque!")
+        return False
+    if estoque[nome]["quantidade"] < qtd:
+        print(f"Estoque insuficiente de {nome}!")
+        return False
+    estoque[nome]["quantidade"] -= qtd
+    return True
 
-def multipilicar(a, b):
-    return a * b
+def listar(estoque):
+    for nome, dados in estoque.items():
+        print(f"{nome}: R$ {dados['preco']:.2f} | Qtd: {dados['quantidade']}")
 
-def dividir(a, b):
-    if b == 0:
-        return None
-    return a / b
+loja = {}
 
-print("==== CALCULADORA ====")
-print("1 - somar")
-print("2 - subtrair")
-print("3 - multiplicar")
-print("4 - dividir")
+adicionar_produto(loja, "Mouse", 50.0, 4)
+adicionar_produto(loja, "Teclado", 150.0, 3)
 
-opcao = input("Escolha a operação: ") 
-a = float(input("Digite o número: "))
-b = float(input("Digite o segundo número:"))
+vender(loja, "Mouse", 4)
+vender(loja, "Teclado", 5)
+vender(loja, "Monitor", 1)
 
-if opcao == "1":
-    print(f"Resultado: {somar(a, b)}")
-elif opcao == "2":
-        print(f"Resultado: {subtrair(a, b)}")
-elif opcao == "3":
-         print(f"Resultado: {multiplciar(a, b)}")
-elif opcao == "4":
-     resultado = dividir(a, b)
-     if resultado is None:
-          print("Erro: divisão por zero!")
-    else:
-        print(f"Resultado {resultado}") 
-else:
-print("Opção inválida!")
+listar(loja)
