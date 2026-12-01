@@ -1,19 +1,9 @@
-alunos = [
-    "Carlos"
-    "João"
-    "Nicolas Cage"
-]
+def quadrado(n):
+    return n * n
 
-def situacao(nota):
-    if nota >= 7:
-        return "Aprovado"
-    elif nota >= 5:
-        return "Recuperação"
-    else:
-        return "Reprovado"
-    
-nome = input("Qual seu nome: ")
-nota = float(input("Qual nota: "))
+def cubo(n):
+    return n * n * n
+valor = int(input("Digite o valor: "))
 
-print(f"O nome é: {nome} e a nota foi: {nota}")
-print(situacao(nota))
+print(f"Quadrado de {valor}: {quadrado(valor)}")
+print(f"Cubo de {valor}: {cubo(valor)}")
