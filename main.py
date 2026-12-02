@@ -1,7 +1,8 @@
-def novo_sal(sal1):
-    return sal1 * 0.15
+tempec = float(input("Temperatura em Celsius: "))
+tempecf = float(input("Temperatura em Fahrenheit: "))
 
+tempcpf = (tempec * 1.8) + 32
+tempfpc = (tempecf - 32) / 1.8
 
-sal1 = float(input("Digite o seu sálario atual: "))
-
-print(f"\nSálario novo com aumento de 15% é {novo_sal(sal1) + sal1:.2f}")
+print(f"\nCelsius ({tempec}°C) para Fahrenheit = {tempcpf:.2f}°F")
+print(f"Fahrenheit ({tempecf}°F) para Celsius = {tempfpc:.2f}°C")
