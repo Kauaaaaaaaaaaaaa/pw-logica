@@ -1,14 +1,19 @@
-def dobro(num1):
-    return num1 * 2
-    
-def metade(num1):
-    return num1 / 2
+produto1 = input("Primeiro produto: ")
+valor1 = float(input("Digite o valor do produto: "))
+quantidade1 = int(input("Digite a quantidade: "))
 
-def triplo(num1):
-    return num1 * 3
+produto2 = input("Segundo produto: ")
+valor2 = float(input("Digite o valor do produto: "))
+quantidade2 = int(input("Digite a quantidade: "))
 
-num1 = float(input("Digite um número: "))
+produto3 = input("Terceiro produto: ")
+valor3 = float(input("Digite o valor do produto: "))
+quantidade3 = int(input("Digite a quantidade: "))
 
-print(f"O dobro do seu número é: {dobro(num1)}")
-print(f"O triplo do seu número é: {triplo(num1)}")
-print(f"A metade é: {metade(num1)}")
+valt1 = (quantidade1 * valor1)
+valt2 = (quantidade2 * valor2)
+valt3 = (quantidade2 * valor3)
+
+valt = (valt1 + valt2 +valt3)
+
+print(f"O valor final da compra é {valt}")
