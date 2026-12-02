@@ -1,64 +1,12 @@
-tabuleiro = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
+num1 = float(input("Digite um número: "))
+num2 = float(input("Digite outro número: "))
 
-jogador = "X"
-jogadas = 0
+soma = num1 + num2
+subt = num1 - num2
+mult = num1 * num2
+div = num1 / num2
 
-def mostrar(tabuleiro):
-    print()
-    for i, linha in enumerate(tabuleiro):
-        print(f"{linha[0]} | {linha[1]} | {linha[2]}")
-        if i < 2:
-            print("---+---+---")
-    print()
-
-def jogar(tabuleiro, linha, coluna, simbolo):
-    if tabuleiro[linha][coluna] != " ":
-        return False
-    tabuleiro[linha][coluna] = simbolo
-    return True
-
-def venceu(tabuleiro, simbolo):
-    for i in range(3):
-        if all(tabuleiro[i][j] == simbolo for j in range(3)):
-            return True
-
-        if all(tabuleiro[j][i] == simbolo for j in range(3)):
-            return True
-
-    if all(tabuleiro[i][i] == simbolo for i in range(3)):
-        return True
-
-    if all(tabuleiro[i][2 - i] == simbolo for i in range(3)):
-        return True
-
-    return False
-
-while True:
-    mostrar(tabuleiro)
-
-    print(f"Vez do jogador {jogador}")
-
-    linha = int(input("Linha (0 - 2): "))
-    coluna = int(input("Coluna (0 - 2): "))
-
-    if not (0 <= linha <= 2 and 0 <= coluna <= 2):
-        print("Posição inválida! Tente novamente.")
-        continue
-
-    if not jogar(tabuleiro, linha, coluna, jogador):
-        print("Casa ocupada ou inválida! Tente de novo.")
-        continue
-
-    jogadas += 1
-
-    if venceu(tabuleiro, jogador):
-        mostrar(tabuleiro)
-        print(f"Jogador {jogador} venceu!")
-        break
-
-    if jogadas == 9:
-        mostrar(tabuleiro)
-        print("Empate!")
-        break
-
-    jogador = "O" if jogador == "X" else "X"
+print("O resultado da soma é", soma)
+print(f"O resultado da subtração é {subt}")
+print("O resultado da multiplicação é", mult)
+print(f"O resultado da divisão é {div}")
